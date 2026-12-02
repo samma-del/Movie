@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль | MovieTime</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="index.html">🎬 MovieTime</a>
+    <nav>
+        <a href="index.html">Басты бет</a>
+        <a href="trending.html">Трендте</a>
+        <a href="favorites.html">Таңдаулылар</a>
+        <a href="genres.html">Жанрлар</a>
+        <a href="recommend.html">Ұсыну</a>
+        <a href="profile.html">Профиль</a>
+    </nav>
+</header>
+
+<main class="mt-page">
+    <section class="mt-heading">
+        <h1>👤 Менің профилім</h1>
+        <p>Өзің туралы ақпаратты осында сақтай аласың.</p>
+    </section>
+
+    <section class="mt-panel">
+        <div class="mt-profile">
+            <div class="mt-avatar">🎬</div>
+            <div>
+                <h2 id="profileName">Кино сүйер қауым</h2>
+                <p class="mt-muted">MovieTime қолданушысы</p>
+            </div>
+        </div>
+
+        <form id="profileForm" class="mt-controls">
+            <label for="username">Атың:</label>
+            <input id="username" name="username"
+                   maxlength="40" placeholder="Атыңды енгіз">
+            <button class="mt-button" type="submit">Сақтау</button>
+        </form>
+
+        <p id="profileStatus" class="mt-status" aria-live="polite"></p>
+
+        <div class="mt-stats">
+            <div class="mt-stat">
+                <strong id="favoriteCount">0</strong>
+                <span>Таңдаулы фильм</span>
+            </div>
+            <div class="mt-stat">
+                <strong>5</strong>
+                <span>Сайт бөлімі</span>
+            </div>
+        </div>
+
+        <p style="margin-top: 20px;">
+            <a class="mt-button" href="favorites.html">Таңдаулыларды ашу</a>
+        </p>
+    </section>
+</main>
+
+<footer class="mt-footer">© 2026 MovieTime | Кино әлемі</footer>
+</body>
+</html>

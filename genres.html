@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фильм жанрлары | MovieTime</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="index.html">🎬 MovieTime</a>
+    <nav>
+        <a href="index.html">Басты бет</a>
+        <a href="trending.html">Трендте</a>
+        <a href="favorites.html">Таңдаулылар</a>
+        <a href="genres.html">Жанрлар</a>
+        <a href="recommend.html">Ұсыну</a>
+        <a href="profile.html">Профиль</a>
+    </nav>
+</header>
+
+<main class="mt-page">
+    <section class="mt-heading">
+        <h1>🎭 Фильм жанрлары</h1>
+        <p>Өзіңе ұнайтын жанрды таңда.</p>
+    </section>
+
+    <div class="mt-controls">
+        <label for="genreSelect">Жанр:</label>
+        <select id="genreSelect">
+            <option value="Action">Экшн</option>
+            <option value="Comedy">Комедия</option>
+            <option value="Drama">Драма</option>
+            <option value="Horror">Қорқынышты фильм</option>
+            <option value="Romance">Романтика</option>
+            <option value="Animation">Анимация</option>
+            <option value="Sci-Fi">Ғылыми фантастика</option>
+            <option value="Adventure">Шытырман оқиға</option>
+        </select>
+        <button id="filterGenre" class="mt-button">Фильмдерді көрсету</button>
+    </div>
+
+    <div id="movieGrid" class="mt-grid"></div>
+    <p id="status" class="mt-status" aria-live="polite"></p>
+</main>
+
+<footer class="mt-footer">© 2026 MovieTime | Кино әлемі</footer>
+</body>
+</html>

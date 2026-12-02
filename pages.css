@@ -1,0 +1,239 @@
+
+/* MovieTime - additional pages
+   Existing style.css remains unchanged. */
+
+:root {
+    --mt-bg: #080811;
+    --mt-panel: #12121f;
+    --mt-pink: #ff3155;
+    --mt-text: #f7f4ff;
+    --mt-muted: #aaa7bb;
+    --mt-border: #29283a;
+}
+
+body {
+    background: var(--mt-bg);
+    color: var(--mt-text);
+}
+
+.mt-page {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+    padding: 36px 0 70px;
+    min-height: 65vh;
+}
+
+.mt-heading {
+    margin-bottom: 25px;
+}
+
+.mt-heading h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 0 0 10px;
+}
+
+.mt-heading p,
+.mt-muted {
+    color: var(--mt-muted);
+    line-height: 1.6;
+}
+
+.mt-panel {
+    background: var(--mt-panel);
+    border: 1px solid var(--mt-border);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+
+.mt-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.mt-controls input,
+.mt-controls select,
+.mt-panel input,
+.mt-panel select {
+    background: #1b1a2b;
+    color: var(--mt-text);
+    border: 1px solid #38364d;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font: inherit;
+    max-width: 100%;
+}
+
+.mt-controls select,
+.mt-controls input {
+    min-width: 190px;
+}
+
+.mt-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 17px;
+    background: var(--mt-pink);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s, opacity .2s;
+}
+
+.mt-button:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+.mt-button.secondary {
+    background: #242337;
+    border: 1px solid #3a384f;
+}
+
+.mt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.mt-card {
+    overflow: hidden;
+    background: var(--mt-panel);
+    border: 1px solid var(--mt-border);
+    border-radius: 16px;
+    transition: transform .2s, border-color .2s;
+}
+
+.mt-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--mt-pink);
+}
+
+.mt-poster {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 275px;
+    background: #1b1a2b;
+    color: var(--mt-muted);
+    text-align: center;
+    overflow: hidden;
+}
+
+.mt-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mt-card-body {
+    padding: 15px;
+}
+
+.mt-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.mt-card p {
+    color: var(--mt-muted);
+    font-size: 14px;
+    margin: 0 0 14px;
+}
+
+.mt-card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mt-card-actions .mt-button {
+    flex: 1;
+    padding: 9px;
+    font-size: 13px;
+}
+
+.mt-status {
+    color: var(--mt-muted);
+    padding: 18px 0;
+    line-height: 1.6;
+}
+
+.mt-status.error {
+    color: #ff879a;
+}
+
+.mt-profile {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    gap: 22px;
+}
+
+.mt-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #2a1830;
+    color: var(--mt-pink);
+    font-size: 40px;
+}
+
+.mt-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.mt-stat {
+    background: #1b1a2b;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.mt-stat strong {
+    display: block;
+    color: var(--mt-pink);
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.mt-stat span {
+    color: var(--mt-muted);
+    font-size: 14px;
+}
+
+.mt-footer {
+    text-align: center;
+    color: var(--mt-muted);
+    padding: 24px 12px;
+    border-top: 1px solid var(--mt-border);
+}
+
+@media (max-width: 600px) {
+    .mt-profile {
+        grid-template-columns: 1fr;
+    }
+
+    .mt-avatar {
+        width: 76px;
+        height: 76px;
+    }
+
+    .mt-poster {
+        height: 240px;
+    }
+}

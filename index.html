@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+
+<html lang="kk">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MovieTime | Кино әлемі</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="navbar">
+        <a class="logo" href="index.html">🎬 MovieTime</a>
+        <nav>
+            <a href="index.html">Басты бет</a>
+            <a href="trending.html">Трендте</a>
+            <a href="favorites.html">Таңдаулылар </a>
+            <a href="genres.html">Жанрлар</a>
+            <a href="recommend.html">Ұсыну</a>
+            <a href="profile.html">Профиль 👤</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+
+            Кино әлеміне
+
+            <span>қош келдің!</span>
+
+        </h1>
+
+        <p>
+
+            Өзіңе ұнайтын фильмді тауып,
+
+            кино әлеміне саяхат жаса.
+
+        </p>
+
+        <button
+
+            class="main-btn"
+
+            onclick="scrollToMovies()">
+
+            🎥 Фильмдерді көру
+
+        </button>
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input
+
+                type="text"
+
+                id="searchInput"
+
+                placeholder="🔎 Фильм атауын жазыңыз..."
+
+            >
+
+            <button onclick="searchMovies()">
+
+                Іздеу
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MOVIES -->
+
+<section id="movies">
+
+    <h2 class="section-title">
+
+        Танымал
+
+        <span>фильмдер</span>
+
+    </h2>
+
+    <div
+
+        class="movies"
+
+        id="movieList">
+
+        <!-- INTERSTELLAR -->
+
+        <div class="movie-card">
+
+            <div class="poster">
+
+                🚀
+
+            </div>
+
+            <div class="movie-info">
+
+                <h3>
+
+                    Interstellar
+
+                </h3>
+
+                <div class="movie-genre">
+
+                    Ғылыми фантастика • Драма
+
+                </div>
+
+                <p>
+
+                    Ғарыш пен адамзаттың болашағы
+
+                    туралы әсерлі фильм.
+
+                </p>
+
+                <button
+
+                    class="watch-btn"
+
+                    onclick="showInfo(
+
+                        'Interstellar',
+
+                        'Ғылыми фантастика • Драма',
+
+                        'Адамзаттың болашақта жаңа мекен іздеп, ғарышқа саяхат жасауы туралы әсерлі оқиға.'
+
+                    )">
+
+                    ▶️ Фильм туралы
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- SPIDER MAN -->
+
+        <div class="movie-card">
+
+            <div class="poster">
+
+                🦸
+
+            </div>
+
+            <div class="movie-info">
+
+                <h3>
+
+                    Spider-Man
+
+                </h3>
+
+                <div class="movie-genre">
+
+                    Экшн • Фантастика
+
+                </div>
+
+                <p>
+
+                    Қала тұрғындарын қорғайтын
+
+                    суперқаһарман туралы.
+
+                </p>
+
+                <button
+
+                    class="watch-btn"
+
+                    onclick="showInfo(
+
+                        'Spider-Man',
+
+                        'Экшн • Фантастика',
+
+                        'Өрмекші қабілеттеріне ие болған жас кейіпкердің адамдарды қорғауы туралы оқиға.'
+
+                    )">
+
+                    ▶️ Фильм туралы
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- HARRY POTTER -->
+
+        <div class="movie-card">
+
+            <div class="poster">
+
+                🧙
+
+            </div>
+
+            <div class="movie-info">
+
+                <h3>
+
+                    Harry Potter
+
+                </h3>
+
+                <div class="movie-genre">
+
+                    Фэнтези • Шытырман оқиға
+
+                </div>
+
+                <p>
+
+                    Сиқыр әлеміндегі қызықты
+
+                    оқиғалар.
+
+                </p>
+
+                <button
+
+                    class="watch-btn"
+
+                    onclick="showInfo(
+
+                        'Harry Potter',
+
+                        'Фэнтези • Шытырман оқиға',
+
+                        'Хогвартс сиқыр мектебіндегі Гарри Поттер мен оның достарының қызықты оқиғалары.'
+
+                    )">
+
+                    ▶️ Фильм туралы
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GENRES -->
+
+<section id="genres">
+
+    <h2 class="section-title">
+
+        Фильм
+
+        <span>жанрлары</span>
+
+    </h2>
+
+    <div class="genres">
+
+        <div
+
+            class="genre-card"
+
+            onclick="showGenre('Фантастика')">
+
+            <span class="genre-icon">
+
+                🚀
+
+            </span>
+
+            Фантастика
+
+        </div>
+
+        <div
+
+            class="genre-card"
+
+            onclick="showGenre('Комедия')">
+
+            <span class="genre-icon">
+
+                😂
+
+            </span>
+
+            Комедия
+
+        </div>
+
+        <div
+
+            class="genre-card"
+
+            onclick="showGenre('Драма')">
+
+            <span class="genre-icon">
+
+                🎭
+
+            </span>
+
+            Драма
+
+        </div>
+
+        <div
+
+            class="genre-card"
+
+            onclick="showGenre('Қорқынышты фильм')">
+
+            <span class="genre-icon">
+
+                👻
+
+            </span>
+
+            Қорқынышты
+
+        </div>
+
+        <div
+
+            class="genre-card"
+
+            onclick="showGenre('Шытырман оқиға')">
+
+            <span class="genre-icon">
+
+                🗺️
+
+            </span>
+
+            Шытырман оқиға
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section
+
+    class="contact"
+
+    id="contact">
+
+    <h2 class="section-title">
+
+        Бізбен
+
+        <span>байланыс</span>
+
+    </h2>
+
+    <p>
+
+        MovieTime туралы ұсыныстарыңызды
+
+        бізге жібере аласыз.
+
+    </p>
+
+    <button
+
+        class="main-btn"
+
+        onclick="contactMessage()">
+
+        📩 Хабарласу
+
+    </button>
+
+</section>
+
+<!-- MODAL -->
+
+<div
+
+    class="modal"
+
+    id="movieModal">
+
+    <div class="modal-content">
+
+        <span
+
+            class="close"
+
+            onclick="closeModal()">
+
+            ×
+
+        </span>
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalGenre"></p>
+
+        <p id="modalYear"></p>
+
+        <p id="modalDescription"></p>
+
+        <p id="modalRating"></p>
+
+        <button
+
+            class="modal-close"
+
+            onclick="closeModal()">
+
+            Жабу
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- TOP BUTTON -->
+
+<button
+
+    id="topBtn"
+
+    onclick="goTop()">
+
+    ↑
+
+</button>
+
+<!-- FOOTER -->
+
+<footer>
+
+    ©️ 2026 MovieTime |
+
+    Барлық құқықтар қорғалған
+
+</footer>
+
+<script>
+
+/* =====================================
+
+   OMDb API
+
+   ===================================== */
+
+const API_KEY = "49684c87";
+
+/* =====================================
+
+   Қазақша және орысша атаулар
+
+   ===================================== */
+
+const titleMap = {
+
+    "интерстеллар": "Interstellar",
+
+    "интерстеллер": "Interstellar",
+
+    "титаник": "Titanic",
+
+    "аватар": "Avatar",
+
+    "гарри поттер": "Harry Potter",
+
+    "мстители": "Avengers",
+
+    "кек алушылар": "Avengers",
+
+    "человек паук": "Spider-Man",
+
+    "человек-паук": "Spider-Man",
+
+    "өрмекші адам": "Spider-Man",
+
+    "бетмен": "Batman",
+
+    "король лев": "The Lion King",
+
+    "арыстан патша": "The Lion King",
+
+    "матрица": "The Matrix",
+
+    "начало": "Inception",
+
+    "джокер": "Joker"
+
+};
+
+/* =====================================
+
+   Жанрларды қазақшаға аудару
+
+   ===================================== */
+
+function translateGenre(genre) {
+
+    if (!genre) {
+
+        return "Ақпарат жоқ";
+
+    }
+
+    const words = {
+
+        "Action": "Экшн",
+
+        "Adventure": "Шытырман оқиға",
+
+        "Animation": "Анимация",
+
+        "Comedy": "Комедия",
+
+        "Crime": "Қылмыс",
+
+        "Drama": "Драма",
+
+        "Fantasy": "Фэнтези",
+
+        "Horror": "Қорқынышты",
+
+        "Mystery": "Жұмбақ",
+
+        "Romance": "Романтика",
+
+        "Sci-Fi": "Ғылыми фантастика",
+
+        "Thriller": "Триллер",
+
+        "War": "Соғыс",
+
+        "Western": "Вестерн",
+
+        "Family": "Отбасылық",
+
+        "Musical": "Музыкалық",
+
+        "History": "Тарихи"
+
+    };
+
+    let result = genre;
+
+    Object.keys(words).forEach(function(word) {
+
+        result = result.replace(
+
+            new RegExp(word, "gi"),
+
+            words[word]
+
+        );
+
+    });
+
+    return result;
+
+}
+
+/* =====================================
+
+   Фильм түрін қазақшаға аудару
+
+   ===================================== */
+
+function translateType(type) {
+
+    if (type === "movie") {
+
+        return "Фильм";
+
+    }
+
+    if (type === "series") {
+
+        return "Сериал";
+
+    }
+
+    if (type === "episode") {
+
+        return "Эпизод";
+
+    }
+
+    return "Фильм";
+
+}
+
+/* =====================================
+
+   Басты беттен фильмдерге өту
+
+   ===================================== */
+
+function scrollToMovies() {
+
+    document
+
+        .getElementById("movies")
+
+        .scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+}
+
+/* =====================================
+
+   Фильм іздеу
+
+   ===================================== */
+
+async function searchMovies() {
+
+    const input =
+
+        document
+
+        .getElementById("searchInput")
+
+        .value
+
+        .trim();
+
+    if (input === "") {
+
+        alert(
+
+            "🔎 Фильмнің атауын жазыңыз!"
+
+        );
+
+        return;
+
+    }
+
+    const movieList =
+
+        document.getElementById("movieList");
+
+    movieList.innerHTML = `
+
+        <p style="
+
+            text-align:center;
+
+            padding:30px;
+
+            color:white;
+
+        ">
+
+            🔎 Фильм ізделуде...
+
+        </p>
+
+    `;
+
+    const lowerInput =
+
+        input.toLowerCase();
+
+    const searchTitle =
+
+        titleMap[lowerInput] || input;
+
+    try {
+
+        const url =
+
+            "https://www.omdbapi.com/?" +
+
+            "apikey=" +
+
+            API_KEY +
+
+            "&s=" +
+
+            encodeURIComponent(searchTitle);
+
+        const response =
+
+            await fetch(url);
+
+        const data =
+
+            await response.json();
+
+        console.log(data);
+
+        if (data.Response === "False") {
+
+            movieList.innerHTML = `
+
+                <p style="
+
+                    text-align:center;
+
+                    padding:30px;
+
+                    color:#ff3155;
+
+                    font-size:18px;
+
+                ">
+
+                    😔 «${input}» бойынша
+
+                    фильм табылмады.
+
+                </p>
+
+            `;
+
+            return;
+
+        }
+
+        movieList.innerHTML = "";
+
+        data.Search.forEach(function(movie) {
+
+            const card =
+
+                document.createElement("div");
+
+            card.className =
+
+                "movie-card";
+
+            let poster = "🎬";
+
+            if (
+
+                movie.Poster &&
+
+                movie.Poster !== "N/A"
+
+            ) {
+
+                poster = `
+
+                    <img
+
+                        src="${movie.Poster}"
+
+                        alt="${movie.Title}"
+
+                        style="
+
+                            width:100%;
+
+                            height:100%;
+
+                            object-fit:cover;
+
+                        "
+
+                    >
+
+                `;
+
+            }
+
+            card.innerHTML = `
+
+                <div class="poster">
+
+                    ${poster}
+
+                </div>
+
+                <div class="movie-info">
+
+                    <h3>
+
+                        ${movie.Title}
+
+                    </h3>
+
+                    <div class="movie-genre">
+
+                        ${movie.Year}
+
+                    </div>
+
+                    <p>
+
+                        ${translateType(movie.Type)}
+
+                    </p>
+
+                    <button
+
+                        class="watch-btn"
+
+                        onclick="getMovieInfo(
+
+                            '${movie.imdbID}'
+
+                        )">
+
+                        ▶️ Фильм туралы
+
+                    </button>
+
+                    <button
+
+                        class="watch-btn"
+
+                        style="margin-top:10px;"
+
+                        onclick="watchMovie(
+
+                            '${movie.Title}'
+
+                        )">
+
+                        ▶️ Көру
+
+                    </button>
+
+                </div>
+
+            `;
+
+            movieList.appendChild(card);
+
+        });
+
+        document
+
+            .getElementById("movies")
+
+            .scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+    } catch (error) {
+
+        console.error(error);
+
+        movieList.innerHTML = `
+
+            <p style="
+
+                text-align:center;
+
+                padding:30px;
+
+                color:#ff3155;
+
+                font-size:18px;
+
+            ">
+
+                ❌ Фильмдерді жүктеу кезінде
+
+                қате пайда болды.
+
+                <br><br>
+
+                Интернет байланысын немесе
+
+                API кілтін тексеріңіз.
+
+            </p>
+
+        `;
+
+    }
+
+}
+
+/* =====================================
+
+   Фильм туралы толық ақпарат
+
+   ===================================== */
+
+async function getMovieInfo(id) {
+
+    try {
+
+        const url =
+
+            "https://www.omdbapi.com/?" +
+
+            "apikey=" +
+
+            API_KEY +
+
+            "&i=" +
+
+            encodeURIComponent(id) +
+
+            "&plot=full";
+
+        const response =
+
+            await fetch(url);
+
+        const movie =
+
+            await response.json();
+
+        if (movie.Response === "False") {
+
+            alert(
+
+                "❌ Фильм туралы ақпарат табылмады."
+
+            );
+
+            return;
+
+        }
+
+        document
+
+            .getElementById("modalTitle")
+
+            .textContent =
+
+            movie.Title;
+
+        document
+
+            .getElementById("modalGenre")
+
+            .textContent =
+
+            "🎭 Жанры: " +
+
+            translateGenre(movie.Genre);
+
+        document
+
+            .getElementById("modalYear")
+
+            .textContent =
+
+            "📅 Шыққан жылы: " +
+
+            movie.Year;
+
+        document
+
+            .getElementById("modalDescription")
+
+            .textContent =
+
+            "📝 Сипаттамасы: " +
+
+            translateDescription(
+
+                movie.Title,
+
+                movie.Plot
+
+            );
+
+        document
+
+            .getElementById("modalRating")
+
+            .textContent =
+
+            "⭐ Рейтинг: " +
+
+            movie.imdbRating;
+
+        document
+
+            .getElementById("movieModal")
+
+            .classList
+
+            .add("show");
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+
+            "❌ Ақпаратты жүктеу кезінде қате болды."
+
+        );
+
+    }
+
+}
+
+/* =====================================
+
+   Белгілі фильмдерге қазақша сипаттама
+
+   ===================================== */
+
+function translateDescription(
+
+    title,
+
+    plot
+
+) {
+
+    const descriptions = {
+
+        "Interstellar":
+
+        "Адамзаттың өмір сүруіне қолайлы жаңа планета іздеген ғарышкерлердің үлкен саяхаты туралы әсерлі ғылыми-фантастикалық оқиға.",
+
+        "Titanic":
+
+        "Үлкен кемедегі саяхат кезінде бір-бірін кездестірген екі жастың махаббаты мен тағдыры туралы драмалық оқиға.",
+
+        "Avatar":
+
+        "Басқа планетаға барған бұрынғы теңіз жаяу әскері жергілікті халықтың өмірімен танысып, маңызды таңдау жасайды.",
+
+        "Spider-Man":
+
+        "Ерекше қабілетке ие болған жас жігіт өз күшін адамдарға көмектесу үшін пайдалануға тырысады.",
+
+        "Harry Potter":
+
+        "Жас сиқыршының Хогвартс мектебіндегі достары және сиқырлы әлемдегі қызықты оқиғалары туралы.",
+
+        "The Matrix":
+
+        "Жас жігіт шынайы әлем туралы таңғаларлық шындықты біліп, өз тағдырын өзгертуге мүмкіндік алады.",
+
+        "Inception":
+
+        "Арнайы технология арқылы адамдардың түсіне еніп, олардың ойларына әсер ететін мамандар туралы ғылыми-фантастикалық оқиға.",
+
+        "Joker":
+
+        "Қоғамнан шет қалған адамның өміріндегі қиындықтар мен оның біртіндеп өзгеруі туралы психологиялық драма."
+
+    };
+
+    if (descriptions[title]) {
+
+        return descriptions[title];
+
+    }
+
+    /*
+
+       Егер фильм сөздікте болмаса,
+
+       OMDb сипаттамасы көрсетіледі.
+
+    */
+
+    if (
+
+        !plot ||
+
+        plot === "N/A"
+
+    ) {
+
+        return "Бұл фильм туралы толық сипаттама қолжетімді емес.";
+
+    }
+
+    return plot;
+
+}
+
+/* =====================================
+
+   Дайын фильм туралы ақпарат
+
+   ===================================== */
+
+function showInfo(
+
+    title,
+
+    genre,
+
+    description
+
+) {
+
+    document
+
+        .getElementById("modalTitle")
+
+        .textContent =
+
+        title;
+
+    document
+
+        .getElementById("modalGenre")
+
+        .textContent =
+
+        "🎭 Жанры: " +
+
+        genre;
+
+    document
+
+        .getElementById("modalYear")
+
+        .textContent =
+
+        "";
+
+    document
+
+        .getElementById("modalDescription")
+
+        .textContent =
+
+        "📝 " +
+
+        description;
+
+    document
+
+        .getElementById("modalRating")
+
+        .textContent =
+
+        "";
+
+    document
+
+        .getElementById("movieModal")
+
+        .classList
+
+        .add("show");
+
+}
+
+/* =====================================
+
+   Көру батырмасы
+
+   ===================================== */
+
+function watchMovie(title) {
+
+    const url =
+
+        "https://www.youtube.com/results?search_query=" +
+
+        encodeURIComponent(
+
+            title + " official trailer"
+
+        );
+
+    window.open(
+
+        url,
+
+        "\_blank"
+
+    );
+
+}
+
+/* =====================================
+
+   Modal жабу
+
+   ===================================== */
+
+function closeModal() {
+
+    document
+
+        .getElementById("movieModal")
+
+        .classList
+
+        .remove("show");
+
+}
+
+/* =====================================
+
+   Жанр
+
+   ===================================== */
+
+function showGenre(genre) {
+
+    alert(
+
+        "🎞️ Сіз таңдаған жанр: " +
+
+        genre
+
+    );
+
+}
+
+/* =====================================
+
+   Байланыс
+
+   ===================================== */
+
+function contactMessage() {
+
+    alert(
+
+        "📩 Рақмет!\n\n" +
+
+        "Хабарламаңыз қабылданды."
+
+    );
+
+}
+
+/* =====================================
+
+   Enter арқылы іздеу
+
+   ===================================== */
+
+const searchInput =
+
+    document.getElementById(
+
+        "searchInput"
+
+    );
+
+searchInput.addEventListener(
+
+    "keypress",
+
+    function(event) {
+
+        if (event.key === "Enter") {
+
+            searchMovies();
+
+        }
+
+    }
+
+);
+
+/* =====================================
+
+   Жоғарыға шығу батырмасы
+
+   ===================================== */
+
+const topButton =
+
+    document.getElementById(
+
+        "topBtn"
+
+    );
+
+window.addEventListener(
+
+    "scroll",
+
+    function() {
+
+        if (window.scrollY > 400) {
+
+            topButton.style.display =
+
+                "block";
+
+        } else {
+
+            topButton.style.display =
+
+                "none";
+
+        }
+
+    }
+
+);
+
+/* =====================================
+
+   Беттің басына шығу
+
+   ===================================== */
+
+function goTop() {
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+/* =====================================
+
+   Modal сыртынан басқанда жабу
+
+   ===================================== */
+
+document
+
+    .getElementById("movieModal")
+
+    .addEventListener(
+
+        "click",
+
+        function(event) {
+
+            if (
+
+                event.target === this
+
+            ) {
+
+                closeModal();
+
+            }
+
+        }
+
+    );
+
+</script>
+
+</body>
+
+</html>
